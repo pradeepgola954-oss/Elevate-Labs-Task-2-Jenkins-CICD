@@ -11,10 +11,12 @@ const server = http.createServer((req, res) => {
     res.end(`
         <h1>Welcome to Elevate Labs!</h1>
         <h2>Jenkins CI/CD Pipeline Project</h2>
-        <p>My Node.js Application is Running Successfully.</p>
+        <h3>Version 2.0</h3>
+        <p>My Node.js Application is Updated Successfully!</p>
+        <p>Docker Image Updated Through Jenkins CI/CD Pipeline.</p>
     `);
 });
 
 server.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+    console.log(\`Server running on port \${PORT}\`);
 });
