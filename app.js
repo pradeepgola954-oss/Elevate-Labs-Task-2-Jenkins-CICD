@@ -1,0 +1,20 @@
+
+const http = require('http');
+
+const PORT = 3001;
+
+const server = http.createServer((req, res) => {
+    res.writeHead(200, {
+        'Content-Type': 'text/html'
+    });
+
+    res.end(`
+        <h1>Welcome to Elevate Labs!</h1>
+        <h2>Jenkins CI/CD Pipeline Project</h2>
+        <p>My Node.js Application is Running Successfully.</p>
+    `);
+});
+
+server.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+});

@@ -1,0 +1,11 @@
+
+{
+  "name": "elevate-jenkins-cicd",
+  "version": "1.0.0",
+  "description": "Elevate Labs Jenkins CI/CD Pipeline Project",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --check app.js"
+  }
+}
