@@ -1,3 +1,6 @@
+<img width="1917" height="1007" alt="Screenshot 2026-12-13 120729" src="https://github.com/user-attachments/assets/8d98a3b2-2bff-4cb8-b6d2-517a35b61081" />
+
+
 # Jenkins CI/CD Pipeline Using Docker and GitHub
 
 ## Task 2 : Overview
