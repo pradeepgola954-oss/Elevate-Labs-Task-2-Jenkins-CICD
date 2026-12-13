@@ -14,6 +14,8 @@ const server = http.createServer((req, res) => {
         <h3>Version 2.0</h3>
         <p>My Node.js Application is Updated Successfully!</p>
         <p>Docker Image Updated Through Jenkins CI/CD Pipeline.</p>
+        <p>This is my second Task for CI/CD.</p>
+        
     `);
 });
 
