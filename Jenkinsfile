@@ -1,23 +1,40 @@
+
 pipeline {
     agent any
 
+    triggers {
+        pollSCM('H/2 * * * *')
+    }
+
     environment {
         IMAGE_NAME = 'pradeepkumar954/elevate-jenkins-cicd-app:latest'
-        PROJECT_DIR = 'C:/Users/Admin/Downloads/Task 2 -Elevate-Jenkins-CICD'
+        CONTAINER_NAME = 'elevate-app'
     }
 
     stages {
-        stage('Checkout') {
+
+        stage('Checkout from GitHub') {
             steps {
-                echo 'Starting Jenkins CI/CD Pipeline'
+                echo 'Checking out latest GitHub code'
+                checkout scm
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                bat 'npm install'
+            }
+        }
+
+        stage('Test Application') {
+            steps {
+                bat 'npm test'
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                dir("${env.PROJECT_DIR}") {
-                    bat "docker build -t ${env.IMAGE_NAME} ."
-                }
+                bat 'docker build -t %IMAGE_NAME% .'
             }
         }
 
@@ -42,17 +59,31 @@ pipeline {
                 }
             }
         }
+
+        stage('Deploy Application') {
+            steps {
+                bat '''
+                    @echo off
+                    docker rm -f %CONTAINER_NAME% 2>NUL
+                    docker run -d --name %CONTAINER_NAME% -p 3001:3001 %IMAGE_NAME%
+                    if errorlevel 1 exit /b 1
+                    docker ps
+                '''
+            }
+        }
     }
 
     post {
         always {
             bat 'docker logout'
         }
+
         success {
-            echo 'Pipeline completed successfully!'
+            echo 'CI/CD Pipeline completed successfully!'
         }
+
         failure {
-            echo 'Pipeline failed. Check the console output.'
+            echo 'Pipeline failed. Check Console Output.'
         }
     }
 }
